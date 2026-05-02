@@ -1,7 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EventController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get("/", [EventController::class, 'index']);#conecta ao controler de nome index
+
+Route::get("/events/create", [EventController::class, 'Create']);
